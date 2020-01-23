@@ -1,11 +1,14 @@
 .Prerequisites
 
 * The `dedicated-admin` role
-* An understanding of link:https://access.redhat.com/documentation/en-us/openshift_dedicated/3/html-single/cluster_administration/index[cluster administration]
+* You have read link:https://access.redhat.com/documentation/en-us/openshift_dedicated/3/html-single/cluster_administration/index[cluster administration]
+
+To monitor cluster resources:
 
 . Log into the OpenShift console.
 . Change to the *Cluster Console* view.
 . Select *Dashboards* from the *Monitoring* menu.
++
 The Grafana home page opens in a new tab.
 
 . To check the resource usage of your cluster:
@@ -13,3 +16,13 @@ The Grafana home page opens in a new tab.
 .. Select the *K8s / Compute Resources / Cluster* dashboard.
 +
 A dashboard appears displaying cluster statistics for the last hour including CPU and Memory usage.
+
+.. To review individual project usage, click *CPU Quota*.
++
+The cluster includes many projects managed by Red Hat. 
++
+You can review the resource usage of the managed projects, however, you cannot view details or change the configuration of the managed projects.
+
+.Additional information
+
+* 
