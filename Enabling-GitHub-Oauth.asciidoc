@@ -1,1 +1,1 @@
-= Enabling GitHub Oauth
+= Enabling GitHub Oauth editing secret CR
