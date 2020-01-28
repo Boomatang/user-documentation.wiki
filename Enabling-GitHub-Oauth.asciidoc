@@ -1,1 +1,10 @@
-= Enabling GitHub Oauth editing secret CR
+= Enabling GitHub Oauth Credentials
+
+You can authorize access to your apps using GitHub Oauth by entering your credentials on the secret CR present in the namespace that RHMI operator was installed.
+ 
+. Access the OpenShift cluser with the permissions of the Dedicated cluster administrator Role
+. Navigate to RHMI operator namespace. Go to workloads and click on secrets. 
+. Find and click on the `github-oauth-secret` CR. On the action drop-down menu select the Edit Secret option
+. Enter your GitHub Client ID and Client Secret and click the Save button.
+
+You can also enter your GitHub credentials using the https://docs.openshift.com/container-platform/4.3/cli_reference/openshift_cli/getting-started-cli.html[OpenShift CLI]  
