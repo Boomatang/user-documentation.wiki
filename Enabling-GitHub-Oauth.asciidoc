@@ -20,7 +20,7 @@ You can also enter your GitHub credentials using the https://docs.openshift.com/
 oc patch secret github-oauth-secret -n [operator_namespace] -p '{"data" : {"clientId": "[client_id]", "secret": "[client_secret]"}}'
 ```
 
-_The values to be replaced `client_id` and `client_secret` needed to be base64 encoded_
+_The values to be replaced in `client_id` and `client_secret` needed to be base64 encoded_
 
 
 *Adding Authorization callback URL*
