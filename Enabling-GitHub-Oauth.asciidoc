@@ -2,19 +2,40 @@
 
 You can authorize access to your apps using GitHub Oauth by entering your credentials on the secret CR present in the namespace that RHMI operator was installed and adding the Authorization callback URL into your Gib Hub account
  
+*Prerequisite*
+
+* Have an Oauth GitHub application created
+
 *Entering Git Hub Oauth Credentials*
 
-. Access the OpenShift cluser with the permissions of the Dedicated cluster administrator Role
+. Access the OpenShift cluser with the permissions of the Dedicated cluster administrator Role.
 . Navigate to RHMI operator namespace. Go to workloads and click on secrets. 
-. Find and click on `github-oauth-secret` CR. On the action drop-down menu located in the left top corner, select the Edit Secret option
+. Find and click on `github-oauth-secret` CR. On the action drop-down menu located in the left top corner, select the Edit Secret option.
 . Enter your GitHub Client ID and Client Secret and click the Save button.
 
-You can also enter your GitHub credentials using the https://docs.openshift.com/container-platform/4.3/cli_reference/openshift_cli/getting-started-cli.html[OpenShift CLI] by executing the command below
+
+You can also enter your GitHub credentials using the https://docs.openshift.com/container-platform/4.3/cli_reference/openshift_cli/getting-started-cli.html[OpenShift CLI] by executing the command below:
 
 ``` 
 oc patch secret github-oauth-secret -n [operator_namespace] -p '{"data" : {"clientId": "[client_id]", "secret": "[client_secret]"}}'
 ```
 
-*Formating Authorization callback URL*
+_The values to be replaced `client_id` and `client_secret` needed to be base64 encoded_
 
-https://oauth-openshift.apps.<cluster_name>.<hash>.s1.devshift.org/oauth2callback/<oauthclient_name>
+
+*Adding Authorization callback URL*
+
+You can find the Redirect URL by accessing KeyCloak or editing the callback URL 
+
+To find the Redirect URL in KeyCloak:
+
+. Access KeyCloak, go to Identity Provider section
+. Find and click on github, on the  GitHub Identity Provider copy the url in the Redirect URL field
+
+To edit the callback URL:
+
+Replace the values `cluster_name`, `hash` and `domain` in present in `https://keycloak-rhmi-rhsso.apps.<cluster_name>.<hash>.<domain>/auth/realms/openshift/broker/github/endpoint` with the ones referring to your cluster.
+
+* `cluster_name` - Name of your cluster.
+* `hash` - Hash code present in the cluster URL after the cluster name.
+* `domain` - Main domain of your cluster.
