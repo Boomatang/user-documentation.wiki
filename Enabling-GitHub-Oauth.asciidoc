@@ -34,7 +34,7 @@ To find the Redirect URL in KeyCloak:
 
 To edit the callback URL:
 
-Replace the values `cluster_name`, `hash` and `domain` in present in `https://keycloak-rhmi-rhsso.apps.<cluster_name>.<hash>.<domain>/auth/realms/openshift/broker/github/endpoint` with the ones referring to your cluster.
+Replace the values `cluster_name`, `hash` and `domain` present in `https://keycloak-rhmi-rhsso.apps.<cluster_name>.<hash>.<domain>/auth/realms/openshift/broker/github/endpoint` with the ones referring to your cluster.
 
 * `cluster_name` - Name of your cluster.
 * `hash` - Hash code present in the cluster URL after the cluster name.
