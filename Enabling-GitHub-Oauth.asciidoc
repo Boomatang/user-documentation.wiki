@@ -1,16 +1,16 @@
 = Enabling GitHub Oauth Credentials
 
-You can authorize access to your apps using GitHub Oauth by entering your credentials on the secret CR present in the namespace that RHMI operator was installed and adding the Authorization callback URL into your Gib Hub account
+You can enable GitHub Oauth integration in CodeReady by entering your credentials on the secret present in the namespace that RHMI operator was installed and adding the Authorization callback URL into your Gib Hub account.
  
 *Prerequisite*
 
-* Have an Oauth GitHub application created
+* Have an Oauth GitHub application created.
 
-*Entering Git Hub Oauth Credentials*
+*Entering GitHub Oauth Credentials*
 
-. Access the OpenShift cluser with the permissions of the Dedicated cluster administrator Role.
-. Navigate to RHMI operator namespace. Go to workloads and click on secrets. 
-. Find and click on `github-oauth-secret` CR. On the action drop-down menu located in the left top corner, select the Edit Secret option.
+. Access the OpenShift web console with the permissions of the dedicated cluster administrator Role.
+. Navigate to RHMI operator namespace (redhat-rhmi-operator). Go to workloads and click on secrets. 
+. Find and click on `github-oauth-secret` secret. On the action drop-down menu located in the left top corner, select the Edit Secret option.
 . Enter your GitHub Client ID and Client Secret and click the Save button.
 
 
@@ -25,17 +25,12 @@ _The values to be replaced in `client_id` and `client_secret` needed to be base6
 
 *Adding Authorization callback URL*
 
-You can find the Redirect URL by accessing KeyCloak or editing the callback URL 
+You will need to add a callback URL to your GitHub App settings and the URL will be used to redirect the request after a successful authorization.
 
-To find the Redirect URL in KeyCloak:
-
-. Access KeyCloak, go to Identity Provider section
-. Find and click on github, on the  GitHub Identity Provider copy the url in the Redirect URL field
-
-To edit the callback URL:
-
-Replace the values `cluster_name`, `hash` and `domain` present in `https://keycloak-rhmi-rhsso.apps.<cluster_name>.<hash>.<domain>/auth/realms/openshift/broker/github/endpoint` with the ones related to your cluster.
+. Replace the values `cluster_name`, `hash` and `domain` present in `https://keycloak-edge-redhat-rhmi-rhsso.apps.<cluster_name>.<hash>.<domain>/auth/realms/openshift/broker/github/endpoint` with the ones related to your cluster.
 
 * `cluster_name` - Name of your cluster.
 * `hash` - Hash code present in the cluster URL after the cluster name.
 * `domain` - Main domain of your cluster.
+
+. Copy formatted callback URL and Paste on the _Authorization callback URL_ field in your GitHub settings account.
