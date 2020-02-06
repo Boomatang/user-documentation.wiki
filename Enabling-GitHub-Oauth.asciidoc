@@ -9,8 +9,9 @@ You can enable GitHub Oauth integration in CodeReady by entering your credential
 *Entering GitHub Oauth Credentials*
 
 . Access the OpenShift web console with the permissions of the dedicated cluster administrator Role.
-. Navigate to RHMI operator namespace (redhat-rhmi-operator). Go to workloads and click on secrets. 
-. Find and click on `github-oauth-secret` secret. On the action drop-down menu located in the left top corner, select the Edit Secret option.
+. Navigate to the following URL in your browser: https://<openshift_web_console_domain>/k8s/ns/integreatly/secrets/github-oauth-secretRHMI operator namespace (redhat-rhmi-operator).
+* `openshift_web_console_domain` - Domain of the web console of your cluster.
+. On the action drop-down menu located in the left top corner, select the Edit Secret option.
 . Enter your GitHub Client ID and Client Secret and click the Save button.
 
 
