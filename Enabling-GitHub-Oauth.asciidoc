@@ -15,14 +15,6 @@ You can enable GitHub Oauth integration in CodeReady by entering your credential
 . Enter your GitHub Client ID and Client Secret and click the Save button.
 
 
-You can also enter your GitHub credentials using the https://docs.openshift.com/container-platform/4.3/cli_reference/openshift_cli/getting-started-cli.html[OpenShift CLI] by executing the command below:
-
-``` 
-oc patch secret github-oauth-secret -n [operator_namespace] -p '{"data" : {"clientId": "[client_id]", "secret": "[client_secret]"}}'
-```
-
-_The values to be replaced in `client_id` and `client_secret` needed to be base64 encoded_
-
 
 *Adding Authorization callback URL*
 
