@@ -1,3 +1,5 @@
+// https://issues.redhat.com/browse/INTLY-7398
+
 = Making a 3scale product public in a private cluster
 
 
