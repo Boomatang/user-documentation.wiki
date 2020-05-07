@@ -27,3 +27,5 @@ https://<product-name>-3scale-apicast-production.apps.<cluster-suffix>
 newLabel:type=public
 ----
 .. Save your changes.
+
+.. To verify your configuration, test the 3scale product API URL from the public internet.
