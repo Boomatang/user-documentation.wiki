@@ -2,10 +2,15 @@
 
 = Making a 3scale product public in a private cluster
 
-
 If you have a private cluster and create a product in 3scale, the resulting product URL is not addressable from the internet by default.
 
-If you want to make a 3scale product API URL addressable from the internet:
+If you want to make a 3scale product API URL addressable from the internet, follow this procedure.
+
+.Prerequisites
+
+* You are a cluster administrator
+
+.Procedure
 
 . Contact Red Hat support asking for a public router in your cluster.
 +
