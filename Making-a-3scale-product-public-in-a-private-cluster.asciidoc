@@ -25,6 +25,8 @@ NOTE: This task only needs to be performed once. You can reuse this router for a
 ----
 https://<product-name>-3scale-apicast-production.apps.<cluster-suffix>
 ----
++
+NOTE: To help identify the correct route to expose compare the routes under the product settings in the 3Scale portal to the routes in OpenShift
 
 .. Select the *YAML* tab.
 
@@ -36,3 +38,4 @@ newLabel:type=public
 .. Save your changes.
 
 .. To verify your configuration, test the 3scale product API URL from the public internet.
+
