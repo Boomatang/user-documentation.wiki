@@ -1,0 +1,27 @@
+= Cluster backups, upgrades, and maintenance
+
+Intro text
+
+
+
+== Scheduling backups
+
+Default setting?
+
+== Scheduling maintenance windows
+
+Default setting?
+
+6 hour window 
+
+how frequent?
+
+what happens, aside from applying CVEs and/or upgrades?
+
+== Scheduling upgrades 
+ 
+Default values with install?
+
+Options user has -- window of time before upgrade automatically rolls out?
+
+Handling of critical CVEs
