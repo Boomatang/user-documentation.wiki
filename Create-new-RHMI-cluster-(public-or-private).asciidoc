@@ -1,0 +1,17 @@
+= Introduction
+
+.*Goal*
+
+Provision a public or private RHMI cluster on cloud.redhat.com
+
+.*Notes*
+
+Need context for admins on what they are doing and why (private vs public, etc.)
+
+Need info on network settings, cloud infrastructure needed for non-default (private) cluster
+
+Some of this is RHMI specific and some can make use of OSD docs (if they exist - not sure provisioning does)
+
+---
+
+
