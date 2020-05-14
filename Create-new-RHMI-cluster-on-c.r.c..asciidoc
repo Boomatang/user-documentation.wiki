@@ -1,0 +1,7 @@
+= Introduction
+
+Goals:
+
+* provision an RHMI cluster 
+
+
