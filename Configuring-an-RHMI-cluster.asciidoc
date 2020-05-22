@@ -1,6 +1,7 @@
 = Cluster backups, upgrades, and maintenance
 
-Intro text
+The rhmi-config CR configures backups and upgrades for RHMI. It can be found
+in the `redhat-rhmi-operator` namespace
 
 
 
@@ -19,9 +20,22 @@ how frequent?
 what happens, aside from applying CVEs and/or upgrades?
 
 == Scheduling upgrades 
- 
-Default values with install?
 
-Options user has -- window of time before upgrade automatically rolls out?
+If an upgrade has been scheduled it will be displayed in the `.Status.Upgrade.Scheduled`
+field. The following rules are applied to determine when to schedule an upgrade:
+
+.Rules for upgrade scheduling
+[options="header"]
+|========================
+| Condition | Upgrade time 
+| `.Spec.Upgrade.AlwaysImmediately` is `true` | As soon as the upgrade is available
+| A value for `.Spec.Upgrade.ApplyOn` is specified | The time specified from `.Spec.Upgrade.ApplyOn` 
+| `.Spec.Upgrade.DuringNextMaintenance` is `true` | The next maintenance window. Displayed in `.Status.Maintenance.ApplyFrom`
+| `.Spec.Maintenance.ApplyFrom` is specified but no upgrade option is specified | The next maintenance window in two weeks time after the upgrade is available
+| No maintenance or upgrade option is specified | Two weeks after the upgrade is available
+|========================
+
+WARNING: By default, no maintenance or upgrade option is specified after installation, so
+the upgrade will be automatically approved two weeks after it has become available.
 
 Handling of critical CVEs
